@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://TaskItem.gd" type="Script" id=1]
+[ext_resource path="res://fonts/GamePausedFont.tres" type="DynamicFont" id=3]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0.784314, 0.784314, 0.784314, 0 )
+
+[node name="TaskItem" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = -150.0
+margin_bottom = -1720.0
+rect_min_size = Vector2( 950, 250 )
+mouse_filter = 1
+script = ExtResource( 1 )
+
+[node name="TaskPanel" type="Panel" parent="."]
+margin_left = 15.0
+margin_top = 15.0
+margin_right = 10.0
+margin_bottom = 10.0
+rect_min_size = Vector2( 920, 250 )
+mouse_filter = 1
+custom_styles/panel = SubResource( 1 )
+
+[node name="TaskContent" type="HBoxContainer" parent="TaskPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 20.0
+margin_right = -20.0
+margin_bottom = -20.0
+rect_min_size = Vector2( 900, 220 )
+rect_scale = Vector2( 0.84, 1 )
+custom_constants/separation = 20
+
+[node name="TaskInfo" type="VBoxContainer" parent="TaskPanel/TaskContent"]
+margin_right = 700.0
+margin_bottom = 230.0
+rect_min_size = Vector2( 640, 230 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_constants/separation = 10
+
+[node name="TaskNameLabel" type="Label" parent="TaskPanel/TaskContent/TaskInfo"]
+margin_right = 700.0
+margin_bottom = 120.0
+rect_min_size = Vector2( 700, 120 )
+size_flags_vertical = 3
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 3 )
+text = "Task Name"
+autowrap = true
+clip_text = true
+max_lines_visible = 4
+
+[node name="DeadlineLabel" type="Label" parent="TaskPanel/TaskContent/TaskInfo"]
+margin_top = 130.0
+margin_right = 700.0
+margin_bottom = 230.0
+rect_min_size = Vector2( 700, 90 )
+size_flags_vertical = 3
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 3 )
+text = "Deadline: YYYY-MM-DD HH:MM"
+autowrap = true
+max_lines_visible = 3
+
+[node name="Spacer" type="Control" parent="TaskPanel/TaskContent"]
+margin_left = 720.0
+margin_right = 730.0
+margin_bottom = 230.0
+rect_min_size = Vector2( 10, 0 )
+size_flags_horizontal = 2
+
+[node name="ActionButton" type="TextureButton" parent="TaskPanel/TaskContent"]
+margin_left = 750.0
+margin_top = 50.0
+margin_right = 930.0
+margin_bottom = 180.0
+rect_min_size = Vector2( 180, 130 )
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+stretch_mode = 3
+
+[node name="ButtonLabel" type="Label" parent="TaskPanel/TaskContent/ActionButton"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = ExtResource( 3 )
+align = 1
+valign = 1
+autowrap = true
